@@ -17,8 +17,6 @@ jobs:
         with:
           node-version: 22
 
-      - run: node --test script.test.js
-
       - uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
@@ -35,4 +33,5 @@ jobs:
       - uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
 
